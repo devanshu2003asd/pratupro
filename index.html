@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Princess Pratu 👑</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+  --gold: #f5d58b;
+  --pink: #ffb7d2;
+  --wine: #3b102c;
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+
+body {
+  background:radial-gradient(ellipse at top,#713653,#2a1029 70%);
+  color:#fff5eb;
+  font-family:Poppins,sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+body:before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.3;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%,white,transparent),
+    radial-gradient(2px 2px at 80% 20%,white,transparent),
+    radial-gradient(2px 2px at 50% 70%,white,transparent),
+    radial-gradient(2px 2px at 90% 80%,white,transparent);
+  background-size:180px 180px;
+  animation:twinkle 4s infinite alternate;
+}
+
+@keyframes twinkle { to { opacity:.8; } }
+
+section {
+  min-height:100svh;
+  padding:35px 18px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  flex-direction:column;
+  position:relative;
+  z-index:1;
+}
+
+.hidden { display:none!important; }
+
+.crown {
+  font-size:65px;
+  filter:drop-shadow(0 0 18px #f8cf7c);
+  animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% { transform:translateY(-12px); }
+}
+
+h1 {
+  font-family:Cinzel,serif;
+  color:var(--gold);
+  font-size:clamp(30px,7vw,53px);
+  margin:20px 0;
+  text-shadow:0 0 25px #e9b65d;
+}
+
+h2 {
+  font-family:Cinzel,serif;
+  color:var(--gold);
+  margin:15px 0;
+  font-size:clamp(22px,5vw,31px);
+}
+
+.script {
+  font-family:'Great Vibes',cursive;
+  color:var(--pink);
+  font-size:clamp(37px,8vw,60px);
+}
+
+p {
+  font-size:15px;
+  line-height:2;
+  margin:12px auto;
+  max-width:540px;
+}
+
+.card {
+  width:min(100%,570px);
+  padding:32px 22px;
+  border:1px solid #d9b76c;
+  border-radius:22px;
+  background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.04));
+  backdrop-filter:blur(12px);
+  box-shadow:0 0 35px #d5a34b30;
+}
+
+button {
+  padding:14px 25px;
+  margin:10px 5px;
+  border-radius:40px;
+  border:1px solid var(--gold);
+  cursor:pointer;
+  font-family:Poppins,sans-serif;
+  font-weight:600;
+  transition:.3s;
+}
+
+button:hover { transform:translateY(-3px) scale(1.04); }
+
+.gold {
+  background:linear-gradient(135deg,#ffe5a1,#c78b37);
+  color:#40172e;
+}
+
+.outline {
+  color:#ffe8b1;
+  background:transparent;
+}
+
+.rose {
+  font-size:60px;
+  margin:10px;
+  animation:float 3s infinite;
+}
+
+.divider {
+  color:var(--gold);
+  margin:15px;
+  letter-spacing:7px;
+}
+
+#musicBtn {
+  position:fixed;
+  top:15px;
+  right:15px;
+  z-index:5;
+  border-radius:50%;
+  width:47px;
+  height:47px;
+  padding:0;
+  background:#4a203a;
+  color:white;
+  border:1px solid var(--gold);
+}
+
+.heart {
+  position:fixed;
+  bottom:-30px;
+  pointer-events:none;
+  z-index:0;
+  animation:rise linear forwards;
+}
+
+@keyframes rise {
+  to { transform:translateY(-110vh) rotate(360deg); opacity:0; }
+}
+
+.seal {
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  background:radial-gradient(circle,#edbd73,#8f3b54);
+  border:3px solid var(--gold);
+  display:grid;
+  place-items:center;
+  font-size:40px;
+  margin:20px auto;
+  box-shadow:0 0 25px #eac27a80;
+}
+
+footer {
+  position:relative;
+  z-index:1;
+  text-align:center;
+  padding:20px;
+  color:#eacb9d;
+  font-size:12px;
+}
+
+#answer {
+  color:#ffe0a0;
+  font-size:17px;
+  margin-top:20px;
+  line-height:1.8;
+}
+
+</style>
+</head>
+
+<body>
+
+<button id="musicBtn" onclick="toggleMusic()">♫</button>
+
+<audio id="music" loop preload="none">
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<!-- WELCOME -->
+<section id="home">
+
+  <div class="crown">👑</div>
+
+  <p class="divider">✧ ✧ ✧ ✧ ✧</p>
+
+  <p>AN INVITATION TO A MAGICAL LITTLE WORLD</p>
+
+  <h1>Welcome, Princess</h1>
+
+  <div class="script">Dear Pratu...</div>
+
+  <p>
+    Tonight, a little fairytale has been created.
+    And its most beautiful part is you.
+  </p>
+
+  <button class="gold" onclick="playMusic();show('letter')">
+    Enter Your Kingdom ✨
+  </button>
+
+  <p class="divider">✧ ❀ ✧ ❀ ✧</p>
+
+</section>
+
+<!-- LOVE LETTER -->
+<section id="letter" class="hidden">
+
+  <div class="card">
+    <div class="seal">💌</div>
+
+    <p>ROYAL LETTER NO. 001</p>
+
+    <h2>A Letter For My Princess</h2>
+
+    <div class="divider">❀ ✧ ❀</div>
+
+    <p>
+      Dear Pratu,
+      <br><br>
+      I don't know how to describe it, but talking
+      to you has become one of those little things
+      that can make an ordinary day special.
+      <br><br>
+      Your smile, your personality, your little
+      conversations... there's something beautiful
+      about you.
+      <br><br>
+      I don't want to rush anything. I just want
+      you to know that you hold a special place
+      in my thoughts.
+      <br><br>
+      With a little smile and lots of affection,
+    </p>
+
+    <div class="script">Someone who adores you ❤️</div>
+
+    <button class="gold" onclick="show('garden')">
+      Visit The Rose Garden 🌹
+    </button>
+  </div>
+
+</section>
+
+<!-- ROSE GARDEN -->
+<section id="garden" class="hidden">
+
+  <div class="rose">🌹</div>
+
+  <h1>The Royal Rose Garden</h1>
+
+  <div class="card">
+    <h2>A Few Things About You</h2>
+
+    <p id="compliment">
+      Your smile deserves its own fairytale. 💗
+    </p>
+
+    <button class="outline" onclick="nextCompliment()">
+      Reveal Another Secret ✨
+    </button>
+
+    <div class="divider">✧ ❀ ✧</div>
+
+    <p>
+      Some people don't need a crown to be
+      royalty. Their kindness and presence
+      make them special.
+    </p>
+
+    <button class="gold" onclick="show('proposal')">
+      Discover The Final Surprise 💍
+    </button>
+  </div>
+
+</section>
+
+<!-- PROPOSAL -->
+<section id="proposal" class="hidden">
+
+  <div class="crown">👑</div>
+
+  <p>A QUESTION FROM THE HEART</p>
+
+  <h1>Pratu...</h1>
+
+  <div class="card">
+
+    <div class="script">You are special ❤️</div>
+
+    <div class="divider">✧ ❀ ✧</div>
+
+    <h2>Will You Give Us A Chance?</h2>
+
+    <p>
+      I don't promise a perfect fairytale.
+      But I'd love to create something beautiful,
+      one moment at a time.
+      <br><br>
+      No pressure, no expectations.
+      Just a genuine question from my heart.
+    </p>
+
+    <button class="gold" onclick="yesAnswer()">
+      Yes, Let's See ❤️
+    </button>
+
+    <button class="outline" onclick="thinkAnswer()">
+      I Need Some Time 🥺
+    </button>
+
+    <div id="answer"></div>
+
+  </div>
+
+</section>
+
+<footer>
+  Crafted with love, just for Princess Pratu 👑
+  <br>One little fairytale, one special person. ❤️
+</footer>
+
+<script>
+
+const sections = ['home','letter','garden','proposal'];
+
+function show(id) {
+  sections.forEach(s =>
+    document.getElementById(s).classList.add('hidden')
+  );
+
+  document.getElementById(id).classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+const music = document.getElementById('music');
+const musicBtn = document.getElementById('musicBtn');
+
+function playMusic() {
+  music.play().then(() => {
+    musicBtn.textContent = '♫';
+  }).catch(() => {
+    musicBtn.textContent = '♫';
+  });
+}
+
+function toggleMusic() {
+  if(music.paused) {
+    playMusic();
+  } else {
+    music.pause();
+    musicBtn.textContent = '♪';
+  }
+}
+
+const compliments = [
+  "Your smile deserves its own fairytale. 💗",
+  "You have a beautiful way of making conversations special. 🌸",
+  "Your presence can turn an ordinary day into a lovely memory. ✨",
+  "You deserve kindness, happiness and all the beautiful things. 👑",
+  "There is something genuinely special about you, Pratu. ❤️"
+];
+
+let index = 0;
+
+function nextCompliment() {
+  index = (index+1)%compliments.length;
+  document.getElementById('compliment').textContent =
+    compliments[index];
+}
+
+function yesAnswer() {
+  document.getElementById('answer').innerHTML =
+    "🥹❤️ YOU JUST MADE THIS FAIRYTALE MORE BEAUTIFUL!"+
+    "<br><br>Let's make some lovely memories together, Pratu. 👑"+
+    "<br><br>Thank you for giving us a chance.";
+}
+
+function thinkAnswer() {
+  document.getElementById('answer').innerHTML =
+    "Of course, Princess. ❤️"+
+    "<br><br>Take all the time you need. Your comfort and feelings matter more than anything.";
+}
+
+function createHeart() {
+  const h = document.createElement('div');
+  h.className='heart';
+  h.textContent=['💗','✨','🌹','💕','⭐'][Math.floor(Math.random()*5)];
+  h.style.left=Math.random()*100+'vw';
+  h.style.fontSize=(15+Math.random()*20)+'px';
+  h.style.animationDuration=(5+Math.random()*5)+'s';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),10000);
+}
+
+setInterval(createHeart,550);
+
+</script>
+
+</body>
+</html>
+
